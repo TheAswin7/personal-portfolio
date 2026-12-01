@@ -9,23 +9,25 @@ import {
   useMotionValueEvent,
   AnimatePresence
 } from 'motion/react';
-import { Github, ArrowUpRight, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import { Github, Globe, ArrowUpRight, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { FireSplashReveal } from './ui/curtain-reveal';
 import {
   PythonLogo,
   OpenCVLogo,
-  MediaPipeLogo,
   PyTorchLogo,
-  TensorFlowLogo,
-  GeminiLogo,
   ReactLogo,
-  NodejsLogo,
-  TypeScriptLogo,
-  TailwindLogo,
   DjangoLogo,
-  FastAPILogo,
+  NextjsLogo,
+  TypeScriptLogo,
+  SupabaseLogo,
+  TailwindLogo,
+  FlutterLogo,
+  DartLogo,
+  ProviderLogo,
+  QrCodeLogo,
+  CryptographyLogo,
 } from './ui/tech-logos';
 
 interface Project {
@@ -35,7 +37,9 @@ interface Project {
   category: string;
   description: string;
   tools: { name: string; Icon: FC }[];
-  github: string;
+  github?: string;
+  liveUrl?: string;
+  status?: string;
   image: string;
 }
 
@@ -51,78 +55,54 @@ const PROJECTS: Project[] = [
       { name: 'React', Icon: ReactLogo },
       { name: 'Python', Icon: PythonLogo },
     ],
-    github: 'https://github.com/TheAswin7',
-    image: 'https://picsum.photos/seed/fabsence-ai/900/600',
+    liveUrl: 'https://fabsence.vercel.app/',
+    image: '/fabsence_project.jpg',
   },
   {
-    id: 'opportunity-pulse',
+    id: 'bone-fracture-detection',
     index: '02',
-    title: 'Opportunity Pulse – Career Platform',
-    category: 'National Hackathon Winner',
-    description: 'Unified aggregator platform for internships, jobs, symposiums, and hackathons with FastAPI, MySQL, and React; led Team FabFour to a Top 4 finish and Best Presenter Award at CapeXtreme 2026.',
-    tools: [
-      { name: 'FastAPI', Icon: FastAPILogo },
-      { name: 'React', Icon: ReactLogo },
-      { name: 'Python', Icon: PythonLogo },
-    ],
-    github: 'https://github.com/TheAswin7',
-    image: 'https://picsum.photos/seed/opportunity-pulse/900/600',
-  },
-  {
-    id: 'gesture-control',
-    index: '03',
-    title: 'Real-Time Hand Gesture Control',
-    category: 'Computer Vision & HCI',
-    description: 'Computer vision system that maps hand gestures to media playback and UI navigation in real time, running at 30+ FPS with sub-millisecond coordinate mapping.',
-    tools: [
-      { name: 'Python', Icon: PythonLogo },
-      { name: 'OpenCV', Icon: OpenCVLogo },
-      { name: 'MediaPipe', Icon: MediaPipeLogo },
-    ],
-    github: 'https://github.com/TheAswin7',
-    image: 'https://picsum.photos/seed/gesture-control/900/600',
-  },
-  {
-    id: 'dl-diagnosis',
-    index: '04',
-    title: 'Deep Learning Cancer Diagnosis',
-    category: 'Published Research Architecture',
-    description: 'Convolutional neural network architecture for early-stage cancer detection from medical imaging, presented at ICRTAC 2024 International Conference.',
+    title: 'Bone Fracture Detection & Localization',
+    category: 'Medical AI & Object Detection',
+    description: 'Deep learning object detection study for automated fracture detection and localization in extremity X-ray images, balancing precision, recall, and mAP with lightweight model size and fast inference.',
     tools: [
       { name: 'PyTorch', Icon: PyTorchLogo },
-      { name: 'TensorFlow', Icon: TensorFlowLogo },
+      { name: 'OpenCV', Icon: OpenCVLogo },
       { name: 'Python', Icon: PythonLogo },
     ],
-    github: 'https://github.com/TheAswin7',
-    image: 'https://picsum.photos/seed/dl-diagnosis/900/600',
+    status: 'Currently Working',
+    image: '/bone_fracture_detection.jpg',
   },
   {
-    id: 'ai-assistant',
-    index: '05',
-    title: 'Raven – Cinematic Portfolio Agent',
-    category: 'Autonomous Agentic Systems',
-    description: 'A Gemini-powered autonomous chatbot embedded directly into this site, answering visitor queries about technical architecture, skills, and background in real time.',
+    id: 'lablio',
+    index: '03',
+    title: 'Lablio – Collaborative Lab Record Management',
+    category: 'Full-Stack Collaborative Workspace',
+    description: 'A web-based platform designed to organize and manage laboratory records digitally, providing a structured workspace for creating, editing, and maintaining lab documentation.',
     tools: [
-      { name: 'Gemini API', Icon: GeminiLogo },
-      { name: 'React', Icon: ReactLogo },
-      { name: 'Node.js', Icon: NodejsLogo },
-    ],
-    github: 'https://github.com/TheAswin7',
-    image: 'https://picsum.photos/seed/ai-assistant/900/600',
-  },
-  {
-    id: 'this-portfolio',
-    index: '06',
-    title: 'Cinematic Developer Experience',
-    category: 'Creative Web Engineering',
-    description: 'The interactive, scroll-scrubbed developer portfolio you are looking at right now — built with React 19, Motion, Three.js, and custom shaders.',
-    tools: [
+      { name: 'Next.js', Icon: NextjsLogo },
       { name: 'React', Icon: ReactLogo },
       { name: 'TypeScript', Icon: TypeScriptLogo },
-      { name: 'Tailwind', Icon: TailwindLogo },
+      { name: 'Supabase', Icon: SupabaseLogo },
+      { name: 'Tailwind CSS', Icon: TailwindLogo },
     ],
-    github: 'https://github.com/TheAswin7',
-    image: 'https://picsum.photos/seed/this-portfolio/900/600',
+    liveUrl: 'https://lablio.vercel.app/',
+    image: '/lablio_project.jpg',
+  },
+  {
+    id: 'twinpe',
+    index: '04',
+    title: 'TwinPe – Offline QR Payment App',
+    category: 'Mobile App · Offline-First Fintech',
+    description: 'An offline-first digital payment application built with Flutter, designed to enable QR-based payments and wallet management in areas with limited internet connectivity.',
+    tools: [
+      { name: 'Flutter', Icon: FlutterLogo },
+      { name: 'Dart', Icon: DartLogo },
+      { name: 'Provider', Icon: ProviderLogo },
+      { name: 'QR Payments', Icon: QrCodeLogo },
+      { name: 'Biometric Security', Icon: CryptographyLogo },
+    ],
+    github: 'https://github.com/TheAswin7/offline-qr-payment-app',
+    image: '/twinpe_project.jpg',
   },
 ];
 
@@ -194,30 +174,64 @@ export default function ProjectsSection() {
     return () => clearInterval(interval);
   }, [isPaused, shouldReduceMotion, inProjectsView, handleNext]);
 
-  // Touch drag swipe state
-  const [dragStartX, setDragStartX] = useState<number | null>(null);
+  // Unified pointer (mouse cursor + touch) swipe state
+  const dragStartX = useRef<number | null>(null);
+  const didDragRef = useRef(false);
+  const [isDragging, setIsDragging] = useState(false);
 
-  const handleTouchStart = (e: React.TouchEvent | React.MouseEvent) => {
-    const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX;
-    setDragStartX(clientX);
+  const handlePointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    dragStartX.current = e.clientX;
+    didDragRef.current = false;
+    setIsDragging(true);
   };
 
-  const handleTouchEnd = (e: React.TouchEvent | React.MouseEvent) => {
-    if (dragStartX === null) return;
-    const clientX = 'changedTouches' in e ? e.changedTouches[0].clientX : e.clientX;
-    const diff = clientX - dragStartX;
-    if (diff > 45) {
-      handlePrev();
-    } else if (diff < -45) {
-      handleNext();
-    }
-    setDragStartX(null);
-  };
+  useEffect(() => {
+    if (!isDragging) return;
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (dragStartX.current !== null && Math.abs(e.clientX - dragStartX.current) > 8) {
+        didDragRef.current = true;
+      }
+    };
+
+    const finishDrag = (e: PointerEvent) => {
+      if (dragStartX.current !== null) {
+        const diff = e.clientX - dragStartX.current;
+        if (diff > 45) {
+          didDragRef.current = true;
+          handlePrev();
+        } else if (diff < -45) {
+          didDragRef.current = true;
+          handleNext();
+        }
+      }
+      dragStartX.current = null;
+      setIsDragging(false);
+      // Reset after the synchronous click event on the same interaction resolves
+      setTimeout(() => {
+        didDragRef.current = false;
+      }, 0);
+    };
+
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', finishDrag);
+    window.addEventListener('pointercancel', finishDrag);
+    return () => {
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', finishDrag);
+      window.removeEventListener('pointercancel', finishDrag);
+    };
+  }, [isDragging, handlePrev, handleNext]);
 
   const getCardStyle = (index: number) => {
     const total = PROJECTS.length;
     let diff = (index - activeIndex + total) % total;
-    if (diff > total / 2) diff -= total;
+    if (total === 2) {
+      diff = index - activeIndex;
+    } else if (diff > total / 2) {
+      diff -= total;
+    }
 
     const isActive = diff === 0;
     const isAdjacent = Math.abs(diff) === 1;
@@ -226,22 +240,29 @@ export default function ProjectsSection() {
       return {
         zIndex: 0,
         opacity: 0,
+        filter: 'blur(4px) grayscale(100%) brightness(0.4)',
         pointerEvents: 'none' as const,
         transform: `translateX(${diff > 0 ? 150 : -150}%) translateZ(-350px) scale(0.6)`,
       };
     }
 
-    const xOffset = diff * (isMobile ? 75 : 55); // percentage
-    const zOffset = -Math.abs(diff) * (isMobile ? 100 : 130); // depth
-    const rotateY = -diff * (isMobile ? 20 : 26); // degrees
+    const xOffset = diff * (isMobile ? 72 : 56); // percentage
+    const zOffset = -Math.abs(diff) * (isMobile ? 100 : 140); // depth
+    const rotateY = -diff * (isMobile ? 18 : 24); // degrees
     const scale = isActive ? 1 : isAdjacent ? (isMobile ? 0.85 : 0.82) : 0.65;
-    const opacity = isActive ? 1 : isAdjacent ? 0.9 : 0.6;
+    const opacity = isActive ? 1 : isAdjacent ? 0.78 : 0.45;
+    const filter = isActive
+      ? 'blur(0px) grayscale(0%) brightness(1)'
+      : isAdjacent
+        ? 'blur(2.5px) grayscale(85%) brightness(0.65)'
+        : 'blur(4px) grayscale(100%) brightness(0.45)';
 
     return {
       zIndex: 20 - Math.abs(diff) * 5,
       opacity,
+      filter,
       pointerEvents: 'auto' as const,
-      cursor: isActive ? 'default' : 'pointer',
+      cursor: isDragging ? 'grabbing' : isActive ? 'grab' : 'pointer',
       transform: `translateX(${xOffset}%) translateZ(${zOffset}px) rotateY(${rotateY}deg) scale(${scale})`,
     };
   };
@@ -312,14 +333,13 @@ export default function ProjectsSection() {
             scale: useTransform(scrollYProgress, [0.04, 0.09], [0.93, 1]),
             perspective: isMobile ? '1000px' : '1500px',
           }}
-          className="relative z-10 w-full max-w-6xl mx-auto px-4 flex-1 flex items-center justify-center cursor-grab active:cursor-grabbing"
+          className="relative z-10 w-full max-w-7xl mx-auto px-4 flex-1 flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
+          onPointerDown={handlePointerDown}
         >
           <div
-            className="relative w-full h-[360px] sm:h-[400px] md:h-[430px] flex items-center justify-center"
+            className="relative w-full h-[400px] sm:h-[440px] md:h-[470px] lg:h-[500px] flex items-center justify-center"
             style={{ transformStyle: 'preserve-3d' }}
           >
             {PROJECTS.map((project, index) => {
@@ -331,18 +351,17 @@ export default function ProjectsSection() {
                   key={project.id}
                   onClick={(e) => {
                     e.stopPropagation();
+                    if (didDragRef.current) return;
                     if (!isActive) {
                       setActiveIndex(index);
                     }
                   }}
                   style={{
                     position: 'absolute',
-                    width: isMobile ? '88vw' : '560px',
-                    maxWidth: '92vw',
                     transition: 'all 0.65s cubic-bezier(0.16, 1, 0.3, 1)',
                     ...cardStyle,
                   }}
-                  className="origin-center select-none"
+                  className="origin-center select-none w-[88vw] sm:w-[480px] md:w-[540px] lg:w-[600px] xl:w-[640px] max-w-[92vw]"
                 >
                   <div
                     className={cn(
@@ -350,11 +369,19 @@ export default function ProjectsSection() {
                       'bg-[#0e0e12] shadow-[0_25px_60px_rgba(0,0,0,0.8)]',
                       isActive
                         ? 'border-orange-500/50 shadow-[0_0_35px_rgba(249,115,22,0.25)] ring-1 ring-orange-500/30'
-                        : 'border-white/10 hover:border-white/20'
+                        : 'border-white/10'
                     )}
                   >
+                    {/* Monochrome black-and-white fade overlay on background cards */}
+                    {!isActive && (
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 z-20 pointer-events-none bg-gradient-to-b from-white/[0.08] via-black/35 to-black/75 transition-opacity duration-500"
+                      />
+                    )}
+
                     {/* Top Image Preview Banner */}
-                    <div className="relative h-40 sm:h-48 w-full overflow-hidden">
+                    <div className="relative h-40 sm:h-48 md:h-52 lg:h-56 w-full overflow-hidden">
                       <img
                         src={project.image}
                         alt={project.title}
@@ -366,59 +393,92 @@ export default function ProjectsSection() {
 
                       {/* Project Index Pill */}
                       <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
-                        <span className="font-mono text-[9px] uppercase tracking-[0.25em] px-2.5 py-1 rounded-full bg-black/85 border border-white/15 text-white font-bold backdrop-blur-md">
+                        <span className="font-mono text-[9px] sm:text-[10px] lg:text-[11px] uppercase tracking-[0.25em] px-2.5 py-1 rounded-full bg-black/85 border border-white/15 text-white font-bold backdrop-blur-md">
                           {project.index} / {String(PROJECTS.length).padStart(2, '0')}
                         </span>
-                        <span className="font-mono text-[9px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-orange-500/25 text-orange-400 font-bold border border-orange-500/35">
+                        <span className="font-mono text-[9px] sm:text-[10px] lg:text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-orange-500/25 text-orange-400 font-bold border border-orange-500/35">
                           {project.category}
                         </span>
                       </div>
                     </div>
 
                     {/* Card Content Details */}
-                    <div className="p-4 sm:p-5 flex flex-col justify-between flex-1">
+                    <div className="p-4 sm:p-5 md:p-6 lg:p-7 flex flex-col justify-between flex-1">
                       <div>
-                        <h3 className="font-sans text-base sm:text-lg md:text-xl font-bold tracking-tight text-white mb-1.5 leading-snug">
+                        <h3 className="font-sans text-base sm:text-lg md:text-xl lg:text-[22px] font-bold tracking-tight text-white mb-1.5 sm:mb-2 leading-snug">
                           {project.title}
                         </h3>
-                        <p className="font-sans text-[12.5px] sm:text-[13.5px] text-gray-200 leading-relaxed line-clamp-3 mb-4">
+                        <p className="font-sans text-xs sm:text-[13.5px] md:text-sm lg:text-[15px] text-gray-200 leading-relaxed line-clamp-4 sm:line-clamp-3 mb-4 sm:mb-5">
                           {project.description}
                         </p>
                       </div>
 
                       {/* Tech Stack & Action Footer */}
-                      <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
-                        <div className="flex flex-wrap items-center gap-1.5 [&_svg]:!h-4 [&_svg]:!w-4">
+                      <div className="pt-3 md:pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+                        <div className="flex flex-wrap items-center gap-1.5 [&_svg]:!h-3.5 [&_svg]:!w-3.5 sm:[&_svg]:!h-4 sm:[&_svg]:!w-4">
                           {project.tools.map(({ name, Icon }) => (
                             <span
                               key={name}
                               title={name}
-                              className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/10 border border-white/15 text-[10px] font-mono text-gray-200"
+                              className="inline-flex items-center gap-1 px-2 py-1 md:px-2.5 md:py-1 rounded-md bg-white/10 border border-white/15 text-[10px] md:text-[11px] font-mono text-gray-200"
                             >
                               <Icon />
-                              <span className="hidden sm:inline text-[9px]">{name}</span>
+                              <span className="hidden sm:inline text-[9px] md:text-[10px]">{name}</span>
                             </span>
                           ))}
                         </div>
 
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noreferrer"
-                          onClick={(e) => {
-                            if (!isActive) e.preventDefault();
-                          }}
-                          className={cn(
-                            'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider transition-all duration-300',
-                            isActive
-                              ? 'bg-orange-500 hover:bg-orange-400 text-black shadow-[0_0_15px_rgba(249,115,22,0.4)]'
-                              : 'bg-white/10 text-white/50 cursor-pointer'
-                          )}
-                        >
-                          <Github size={13} />
-                          <span>Code</span>
-                          <ArrowUpRight size={13} />
-                        </a>
+                        {(project.liveUrl || project.github || project.status) && (
+                          <div className="flex items-center gap-2 shrink-0">
+                            {[
+                              project.liveUrl && {
+                                label: 'Visit Site',
+                                href: project.liveUrl,
+                                Icon: Globe,
+                              },
+                              project.github && {
+                                label: 'View Code',
+                                href: project.github,
+                                Icon: Github,
+                              },
+                            ]
+                              .filter((action): action is { label: string; href: string; Icon: typeof Globe } => Boolean(action))
+                              .map(({ label, href, Icon }) => (
+                                <a
+                                  key={label}
+                                  href={href}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  onClick={(e) => {
+                                    if (!isActive || didDragRef.current) e.preventDefault();
+                                  }}
+                                  className={cn(
+                                    'inline-flex items-center gap-1.5 px-3 py-1.5 md:px-3.5 md:py-2 rounded-lg text-[11px] md:text-xs font-mono font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap',
+                                    isActive
+                                      ? 'bg-orange-500 hover:bg-orange-400 text-black shadow-[0_0_15px_rgba(249,115,22,0.4)]'
+                                      : 'bg-white/10 text-white/50 cursor-pointer'
+                                  )}
+                                >
+                                  <Icon size={13} />
+                                  <span>{label}</span>
+                                  <ArrowUpRight size={13} />
+                                </a>
+                              ))}
+                            {!project.liveUrl && !project.github && project.status && (
+                              <span
+                                className={cn(
+                                  'inline-flex items-center gap-1.5 px-3 py-1.5 md:px-3.5 md:py-2 rounded-lg text-[11px] md:text-xs font-mono font-bold uppercase tracking-wider whitespace-nowrap border',
+                                  isActive
+                                    ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.2)]'
+                                    : 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400/60'
+                                )}
+                              >
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                                <span>{project.status}</span>
+                              </span>
+                            )}
+                          </div>
+                        )}
                       </div>
                     </div>
 

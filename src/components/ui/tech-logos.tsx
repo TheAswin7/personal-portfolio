@@ -240,3 +240,39 @@ export const CryptographyLogo = () => (
     <circle cx="12" cy="16" r="1.5" fill="#1a1a1a" />
   </svg>
 );
+
+export const NextjsLogo = () => (
+  <svg viewBox="0 0 24 24" className="w-8 h-8 flex-shrink-0" fill="none">
+    <circle cx="12" cy="12" r="10" fill="#000000" stroke="#FFFFFF" strokeOpacity="0.25" strokeWidth="1" />
+    <path d="M8.5 16.5V7.5L17.2 18.8" stroke="#FFFFFF" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M15.5 7.5V13.2" stroke="#FFFFFF" strokeWidth="1.6" strokeLinecap="round" />
+  </svg>
+);
+
+export const SupabaseLogo = () => (
+  <svg viewBox="0 0 24 24" className="w-8 h-8 flex-shrink-0" fill="none">
+    <path d="M13.6 21.3C13 22 11.8 21.6 11.8 20.6V13.8H20C21.1 13.8 21.7 15.1 20.9 15.9L13.6 21.3Z" fill="#3ECF8E" />
+    <path d="M10.4 2.7C11 2 12.2 2.4 12.2 3.4V10.2H4C2.9 10.2 2.3 8.9 3.1 8.1L10.4 2.7Z" fill="#3ECF8E" opacity="0.75" />
+  </svg>
+);
+
+export const ProviderLogo = () => (
+  <svg viewBox="0 0 24 24" className="w-8 h-8 flex-shrink-0" fill="none">
+    <circle cx="12" cy="5.5" r="2.5" fill="#38BDF8" />
+    <circle cx="6" cy="17.5" r="2.5" fill="#38BDF8" />
+    <circle cx="18" cy="17.5" r="2.5" fill="#38BDF8" />
+    <path d="M12 8V12M12 12L6 15M12 12L18 15" stroke="#38BDF8" strokeWidth="1.6" strokeLinecap="round" />
+  </svg>
+);
+
+export const QrCodeLogo = () => (
+  <svg viewBox="0 0 24 24" className="w-8 h-8 flex-shrink-0" fill="none">
+    <rect x="3.5" y="3.5" width="7" height="7" rx="1" stroke="#22D3EE" strokeWidth="1.8" />
+    <rect x="6" y="6" width="2" height="2" fill="#22D3EE" />
+    <rect x="13.5" y="3.5" width="7" height="7" rx="1" stroke="#22D3EE" strokeWidth="1.8" />
+    <rect x="16" y="6" width="2" height="2" fill="#22D3EE" />
+    <rect x="3.5" y="13.5" width="7" height="7" rx="1" stroke="#22D3EE" strokeWidth="1.8" />
+    <rect x="6" y="16" width="2" height="2" fill="#22D3EE" />
+    <path d="M14 14H17V17H14V14ZM18 18H20.5V20.5H18V18ZM14 19H16.5V20.5H14V19ZM18.5 14H20.5V16H18.5V14Z" fill="#22D3EE" />
+  </svg>
+);
